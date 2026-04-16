@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: #fff0f5;
+    overflow: hidden;
+}
+
+/* Envelope container */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Envelope base */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ffe4e1;
+    border: 2px solid #ffb6c1;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Floral dots */
+.envelope {
+    background-image: radial-gradient(#ffb6c1 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Flap */
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #ffc0cb;
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 2;
+}
+
+
+/* Open animation */
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    width: 260px;
+    height: 160px;
+    background: white;
+    top: 20px;
+    left: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d63384;
+    font-size: 18px;
+    transition: transform 1s ease;
+    z-index: 1;
+}
+
+/* Letter slides out */
+.open .letter {
+    transform: translateY(-120px);
+}
+
+/* Pages */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ffc0cb;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 28px;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    flex-direction: column;
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <p>&nbsp;</p>
+        <div class="letter">                                                                                                                                                       Click   Me 💌</div>
+    </div>
+</div>
+
+<div class="page" id="page1">
+    Happiest Birthday Rituraj!! 🎂
+    <p>&nbsp;</p>
+    click me
+
+</div>
+
+<div class="page" id="page2">
+    Have the greatest day and the happiest time going around the sun again!! 🌸
+</div>
+
+<script>
+let step = 0;
+
+document.body.addEventListener("click", () => {
+
+    if (step === 0) {
+        document.getElementById("envelope").classList.add("open");
+
+        setTimeout(() => {
+            document.getElementById("container").style.display = "none";
+            document.getElementById("page1").style.display = "flex";
+        }, 1200);
+
+        step++;
+    } 
+    else if (step === 1) {
+        document.getElementById("page1").style.display = "none";
+        document.getElementById("page2").style.display = "flex";
+        createConfetti();
+        step++;
+    }
+});
+
+function createConfetti() {
+    for (let i = 0; i < 120; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        confetti.style.backgroundColor =
+            `hsl(${Math.random() * 360}, 100%, 75%)`;
+        document.body.appendChild(confetti);
+    }
+}
+</script>
+
+</body>
+</html>
